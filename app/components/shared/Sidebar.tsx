@@ -39,7 +39,7 @@ export default function Sidebar() {
         {/* Logo / Brand */}
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-teal-700">
-            SSC LPU
+            RMDOCTO
           </h1>
         </div>
 
@@ -54,13 +54,13 @@ export default function Sidebar() {
           <NavLink
             href="/events"
             icon={<Calendar size={20} />}
-            label="Events"
+            label="Attendence"
             active={pathname === "/events"}
           />
           <NavLink
             href="/members"
             icon={<Users size={20} />}
-            label="Members"
+            label="Employs"
             active={pathname === "/members"}
           />
           <NavLink

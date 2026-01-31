@@ -26,7 +26,7 @@ export default function EventsChart() {
     <div className="bg-gradient-to-br from-purple-100/80 to-indigo-100/80 rounded-xl shadow-sm p-6 border border-indigo-200/60">
       <div className="flex justify-between items-center mb-6">
         <h3 className="text-lg font-semibold text-slate-900">
-          Events & Attendees
+          Attendees
         </h3>
         <span className="text-slate-600 text-sm bg-indigo-200/60 px-3 py-1 rounded">
           Last 7 months

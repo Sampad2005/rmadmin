@@ -2,8 +2,10 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+
 import Sidebar from "@/app/components/shared/Sidebar";
 import Header from "@/app/components/shared/Header";
+
 import {
   Search,
   PlusCircle,
@@ -16,51 +18,51 @@ import {
   Trash2,
 } from "lucide-react";
 
-/* ================= DATA ================= */
-const members = [
+/* ================= STAFF DATA ================= */
+const staff = [
   {
     name: "Sarah Johnson",
     email: "sarah.johnson@example.com",
-    role: "Admin",
+    role: "Doctor",
     status: "Active",
     phone: "+1 (555) 123-4567",
-    department: "Management",
-    events: 24,
+    department: "Cardiology",
+    duties: 24,
     joined: "Jan 2024",
   },
   {
     name: "Michael Chen",
     email: "michael.chen@example.com",
-    role: "Organizer",
+    role: "Lab Technician",
     status: "Active",
     phone: "+1 (555) 234-5678",
-    department: "Operations",
-    events: 18,
+    department: "Laboratory",
+    duties: 18,
     joined: "Feb 2024",
   },
   {
     name: "Emily Davis",
     email: "emily.davis@example.com",
-    role: "Coordinator",
+    role: "Nurse",
     status: "Active",
     phone: "+1 (555) 345-6789",
-    department: "Marketing",
-    events: 15,
+    department: "Emergency",
+    duties: 15,
     joined: "Mar 2024",
   },
   {
     name: "James Wilson",
     email: "james.wilson@example.com",
-    role: "Volunteer",
+    role: "Pharmacist",
     status: "Active",
     phone: "+1 (555) 456-7890",
-    department: "Support",
-    events: 12,
+    department: "Pharmacy",
+    duties: 12,
     joined: "Apr 2024",
   },
 ];
 
-export default function MembersPage() {
+export default function StaffPage() {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [openMenu, setOpenMenu] = useState<number | null>(null);
@@ -77,8 +79,8 @@ export default function MembersPage() {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const filteredMembers = members.filter((m) =>
-    `${m.name} ${m.email} ${m.role}`
+  const filteredStaff = staff.filter((s) =>
+    `${s.name} ${s.email} ${s.role} ${s.department}`
       .toLowerCase()
       .includes(search.toLowerCase())
   );
@@ -100,29 +102,29 @@ export default function MembersPage() {
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900">
-                  Members
+                  Staff Management
                 </h1>
                 <p className="text-sm text-slate-700">
-                  Manage team members, roles and permissions
+                  Manage hospital staff, roles, departments and duties
                 </p>
               </div>
 
               <button
-                onClick={() => router.push("members/add")}
+                onClick={() => router.push("/members/add")}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl
                 bg-gradient-to-r from-teal-500 to-cyan-500
                 text-white font-semibold shadow-md hover:opacity-90 transition"
               >
                 <PlusCircle size={18} />
-                Add Member
+                Add Staff
               </button>
             </div>
 
             {/* ===== STATS ===== */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <StatCard title="Total Members" value="8" icon="users" />
-              <StatCard title="Active" value="6" icon="active" />
-              <StatCard title="Pending" value="1" icon="pending" />
+              <StatCard title="Total Staff" value="8" icon="users" />
+              <StatCard title="Active Staff" value="6" icon="active" />
+              <StatCard title="On Leave" value="1" icon="pending" />
             </div>
 
             {/* ===== SEARCH ===== */}
@@ -134,16 +136,16 @@ export default function MembersPage() {
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search members..."
+                placeholder="Search staff..."
                 className="w-full pl-11 pr-4 py-2.5 rounded-2xl
                 bg-white/90 border border-slate-300 shadow-sm
                 text-sm outline-none focus:ring-2 focus:ring-cyan-400"
               />
             </div>
 
-            {/* ===== MEMBERS GRID ===== */}
+            {/* ===== STAFF GRID ===== */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filteredMembers.map((m, index) => (
+              {filteredStaff.map((s, index) => (
                 <div
                   key={index}
                   className="relative bg-white/90 rounded-2xl
@@ -168,11 +170,11 @@ export default function MembersPage() {
                         rounded-xl shadow-lg border border-slate-200 z-50"
                       >
                         <MenuBtn icon={<Eye size={14} />} text="View Profile" />
-                        <MenuBtn icon={<Pencil size={14} />} text="Edit Member" />
+                        <MenuBtn icon={<Pencil size={14} />} text="Edit Staff" />
                         <MenuBtn icon={<ShieldCheck size={14} />} text="Change Role" />
                         <MenuBtn
                           icon={<Trash2 size={14} />}
-                          text="Delete Member"
+                          text="Remove Staff"
                           danger
                         />
                       </div>
@@ -181,23 +183,23 @@ export default function MembersPage() {
 
                   <div>
                     <h3 className="font-semibold text-lg text-slate-900">
-                      {m.name}
+                      {s.name}
                     </h3>
-                    <p className="text-sm text-slate-700">{m.email}</p>
+                    <p className="text-sm text-slate-700">{s.email}</p>
                   </div>
 
                   <div className="flex gap-2 flex-wrap">
-                    <Tag text={m.role} color="blue" />
-                    <Tag text={m.department} color="purple" />
-                    <Tag text={m.status} color="green" />
+                    <Tag text={s.role} color="blue" />
+                    <Tag text={s.department} color="purple" />
+                    <Tag text={s.status} color="green" />
                   </div>
 
                   <div className="border-t border-slate-200 pt-3
                   text-sm text-slate-700 space-y-1">
-                    <p><b>Phone:</b> {m.phone}</p>
-                    <p><b>Events:</b> {m.events}</p>
+                    <p><b>Phone:</b> {s.phone}</p>
+                    <p><b>Duties:</b> {s.duties}</p>
                     <p className="text-slate-600">
-                      <b>Joined:</b> {m.joined}
+                      <b>Joined:</b> {s.joined}
                     </p>
                   </div>
                 </div>
